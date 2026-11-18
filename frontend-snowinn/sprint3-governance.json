@@ -1,0 +1,266 @@
+{
+  "version": "SNOWINN - Reteste Sprint 3 - 07/11/2026",
+  "generated_at": "2026-11-07T22:15:14.099302+00:00",
+  "operational": {
+    "availability": 100,
+    "p95_ms": 9.78,
+    "rps": null,
+    "cpu_pct": null,
+    "memory_pct": null,
+    "storage_pct": null,
+    "containers": 10,
+    "host_uptime_seconds": null,
+    "active_alerts": 0,
+    "targets": [],
+    "targets_down": []
+  },
+  "security": {
+    "auth_failed_5m": "N/A",
+    "unauthorized_5m": "N/A",
+    "rate_limit_5m": "N/A",
+    "http5xx_10m": null,
+    "active_alerts": [],
+    "recent_events": [
+      {
+        "tipo": "AUTH_FAILED",
+        "http_status": 401,
+        "severidade": "info",
+        "criado_em": "07/11/2026 - Teste 04"
+      },
+      {
+        "tipo": "AUTH_BLOCKED",
+        "http_status": 423,
+        "severidade": "medium",
+        "criado_em": "07/11/2026 - Teste 04"
+      },
+      {
+        "tipo": "RATE_LIMIT_EXCEEDED",
+        "http_status": 429,
+        "severidade": "medium",
+        "criado_em": "07/11/2026 - Teste 06"
+      }
+    ],
+    "sources": [
+      {
+        "fonte": "FastAPI",
+        "tipo_evento": "Autenticacao",
+        "coletor": "FastAPI",
+        "armazenamento": "PostgreSQL",
+        "status_final": "Testado"
+      },
+      {
+        "fonte": "Nginx",
+        "tipo_evento": "HTTP 429",
+        "coletor": "Alloy",
+        "armazenamento": "Loki",
+        "status_final": "Testado"
+      },
+      {
+        "fonte": "Prometheus",
+        "tipo_evento": "Alta latencia",
+        "coletor": "Prometheus",
+        "armazenamento": "Alertmanager",
+        "status_final": "Testado"
+      }
+    ]
+  },
+  "incidents": {
+    "open": 0,
+    "closed": 1,
+    "sprint3": [
+      {
+        "id": 2,
+        "nome": "Reteste Sprint 3 - SnowtechHighLatency",
+        "severidade": "Medium",
+        "status_final": "closed",
+        "ocorrencia": "2026-11-07T20:09:37+00:00",
+        "deteccao": "2026-11-07T20:10:45+00:00",
+        "recuperacao": "2026-11-07T20:18:09+00:00",
+        "mttd_s": 68,
+        "mttr_s": 444,
+        "fonte_alerta": "Prometheus / Alertmanager",
+        "tratamento": "API recuperada e rota temporaria removida.",
+        "evidencia": "Testes 15 a 23; pacote INC-002."
+      }
+    ],
+    "trend": [
+      {
+        "data": "2026-11-07",
+        "quantidade": 1
+      }
+    ],
+    "by_status": [
+      {
+        "status": "closed",
+        "quantidade": 1
+      }
+    ],
+    "by_severity": [
+      {
+        "severidade": "Medium",
+        "quantidade": 1
+      }
+    ],
+    "sla_pct": "N/A",
+    "sla_defined": false
+  },
+  "risks": [
+    {
+      "id": 1,
+      "nome": "Degradacao de desempenho da API SNOWTECH",
+      "probabilidade": 3,
+      "impacto": 4,
+      "score": 12,
+      "nivel": "Alto",
+      "probabilidade_residual": 2,
+      "impacto_residual": 3,
+      "score_residual": 6,
+      "status": "open",
+      "status_final_s3": "open",
+      "tratamento": "Mitigar e monitorar desempenho.",
+      "evidencia": "Risco preexistente revalidado no Teste 37."
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "id": "S3-XFF-01",
+      "ativo": "Nginx / FastAPI",
+      "descricao": "IP falsificavel via X-Forwarded-For antes da correcao.",
+      "severidade": "Nao pontuada",
+      "situacao": "Corrigido e retestado",
+      "tratamento": "Cabecalho sobrescrito e backend corrigido.",
+      "evidencia": "Testes 10 e 24 a 28"
+    }
+  ],
+  "vulnerabilities_by_severity": [],
+  "exposure": [],
+  "actions": [
+    {
+      "id": "S3-01",
+      "acao": "Corrigir X-Forwarded-For",
+      "status": "concluído",
+      "prioridade": "Alta",
+      "responsavel": "Equipe",
+      "evidencia": "Testes 24 a 28"
+    },
+    {
+      "id": "S3-02",
+      "acao": "Reproduzir e encerrar incidente",
+      "status": "concluído",
+      "prioridade": "Alta",
+      "responsavel": "Equipe",
+      "evidencia": "Testes 15 a 23"
+    },
+    {
+      "id": "S3-03",
+      "acao": "Acompanhar risco de desempenho",
+      "status": "em andamento",
+      "prioridade": "Media",
+      "responsavel": "Equipe",
+      "evidencia": "Teste 37"
+    }
+  ],
+  "controls": [
+    {
+      "id": "S3-01",
+      "controle": "JWT e RBAC",
+      "status_final": "Implementado",
+      "acao": "Manter",
+      "evidencia": "Testes 01 a 03"
+    },
+    {
+      "id": "S3-02",
+      "controle": "Lockout e Rate Limiting",
+      "status_final": "Implementado",
+      "acao": "Manter",
+      "evidencia": "Testes 04 a 09"
+    },
+    {
+      "id": "S3-03",
+      "controle": "Logs Nginx e Loki",
+      "status_final": "Implementado",
+      "acao": "Manter",
+      "evidencia": "Testes 07 e 08"
+    },
+    {
+      "id": "S3-04",
+      "controle": "Menor privilegio",
+      "status_final": "Implementado",
+      "acao": "Manter",
+      "evidencia": "Teste 11"
+    },
+    {
+      "id": "S3-05",
+      "controle": "Prometheus e Alertmanager",
+      "status_final": "Implementado",
+      "acao": "Manter",
+      "evidencia": "Testes 15 e 16"
+    },
+    {
+      "id": "S3-06",
+      "controle": "Dossie e SHA-256",
+      "status_final": "Implementado",
+      "acao": "Manter",
+      "evidencia": "Testes 20 a 23"
+    },
+    {
+      "id": "S3-07",
+      "controle": "Correcao XFF",
+      "status_final": "Implementado",
+      "acao": "Manter",
+      "evidencia": "Testes 24 a 28"
+    }
+  ],
+  "gaps": [
+    {
+      "controle": "Gestao de riscos",
+      "criticidade": "Medio",
+      "gap": "Risco de desempenho permanece aberto.",
+      "acao": "Monitorar e reavaliar tratamento."
+    }
+  ],
+  "indicators": [
+    {
+      "tipo": "KPI",
+      "nome": "Disponibilidade",
+      "valor_atual": 100,
+      "meta_limiar": ">= 99%",
+      "fonte_original": "Teste 37",
+      "janela": "Medicao registrada no reteste"
+    },
+    {
+      "tipo": "KPI",
+      "nome": "Latencia P95 (ms)",
+      "valor_atual": 9.78,
+      "meta_limiar": "<= 500 ms",
+      "fonte_original": "Teste 37",
+      "janela": "Medicao registrada no reteste"
+    },
+    {
+      "tipo": "KPI",
+      "nome": "Verificacoes aprovadas",
+      "valor_atual": 27,
+      "meta_limiar": "27",
+      "fonte_original": "Teste 33",
+      "janela": "Medicao registrada no reteste"
+    },
+    {
+      "tipo": "KPI",
+      "nome": "MTTD INC-002 (s)",
+      "valor_atual": 68,
+      "meta_limiar": "<= 60 s",
+      "fonte_original": "Teste 21",
+      "janela": "Medicao registrada no reteste"
+    },
+    {
+      "tipo": "KPI",
+      "nome": "MTTR INC-002 (s)",
+      "valor_atual": 444,
+      "meta_limiar": "<= 300 s",
+      "fonte_original": "Teste 21",
+      "janela": "Medicao registrada no reteste"
+    }
+  ],
+  "compliance": [],
+  "risk_action_indicators": []
+}

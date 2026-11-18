@@ -1,0 +1,15 @@
+* text=auto
+
+*.sh text eol=lf
+*.py text eol=lf
+*.sql text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.conf text eol=lf
+*.md text eol=lf
+*.html text eol=lf
+*.js text eol=lf
+*.css text eol=lf
+
+# Arquivos de evidencia historica sao preservados byte a byte, inclusive espacos originais
+evidencias/publicadas/*.txt -whitespace

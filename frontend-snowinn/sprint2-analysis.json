@@ -1,0 +1,263 @@
+{
+  "version": "Dashboard v0.2 — Sprint 2",
+  "baseline": [
+    {
+      "chave": "disponibilidade_api",
+      "metrica": "Disponibilidade da API",
+      "unidade": "%",
+      "media": "100.0",
+      "minimo": "100.0",
+      "maximo": "100.0",
+      "desvio_padrao": "0.0",
+      "limiar": ">= 99%",
+      "tipo_limiar": "meta operacional já usada no projeto",
+      "referencia_analitica_media_mais_2dp": "100.0",
+      "fonte": "Prometheus"
+    },
+    {
+      "chave": "latencia_p95",
+      "metrica": "Latência P95",
+      "unidade": "ms",
+      "media": "10.2154",
+      "minimo": "4.75",
+      "maximo": "23.5833",
+      "desvio_padrao": "5.0093",
+      "limiar": "<= 500 ms",
+      "tipo_limiar": "regra SnowtechHighLatency",
+      "referencia_analitica_media_mais_2dp": "20.234",
+      "fonte": "Prometheus"
+    },
+    {
+      "chave": "requests_segundo",
+      "metrica": "Requisições por segundo",
+      "unidade": "req/s",
+      "media": "0.132",
+      "minimo": "0.1263",
+      "maximo": "0.1368",
+      "desvio_padrao": "0.0024",
+      "limiar": "não havia meta operacional formal; usar média + 2DP como referência analítica",
+      "tipo_limiar": "referência estatística da Sprint 2",
+      "referencia_analitica_media_mais_2dp": "0.1368",
+      "fonte": "Prometheus"
+    },
+    {
+      "chave": "cpu",
+      "metrica": "CPU",
+      "unidade": "%",
+      "media": "18.3042",
+      "minimo": "13.3775",
+      "maximo": "37.2511",
+      "desvio_padrao": "7.1501",
+      "limiar": "não havia meta operacional formal; usar média + 2DP como referência analítica",
+      "tipo_limiar": "referência estatística da Sprint 2",
+      "referencia_analitica_media_mais_2dp": "32.6045",
+      "fonte": "Prometheus"
+    },
+    {
+      "chave": "memoria",
+      "metrica": "Memória",
+      "unidade": "%",
+      "media": "68.2857",
+      "minimo": "66.3624",
+      "maximo": "70.9479",
+      "desvio_padrao": "0.5475",
+      "limiar": "não havia meta operacional formal; usar média + 2DP como referência analítica",
+      "tipo_limiar": "referência estatística da Sprint 2",
+      "referencia_analitica_media_mais_2dp": "69.3807",
+      "fonte": "Prometheus"
+    },
+    {
+      "chave": "containers_ativos",
+      "metrica": "Containers ativos",
+      "unidade": "containers",
+      "media": "10.0",
+      "minimo": "10.0",
+      "maximo": "10.0",
+      "desvio_padrao": "0.0",
+      "limiar": "10 containers persistentes esperados",
+      "tipo_limiar": "arquitetura Docker atual",
+      "referencia_analitica_media_mais_2dp": "10.0",
+      "fonte": "Prometheus"
+    },
+    {
+      "chave": "armazenamento",
+      "metrica": "Armazenamento",
+      "unidade": "%",
+      "media": "45.4148",
+      "minimo": "45.3924",
+      "maximo": "45.446",
+      "desvio_padrao": "0.0176",
+      "limiar": "não havia meta operacional formal; usar média + 2DP como referência analítica",
+      "tipo_limiar": "referência estatística da Sprint 2",
+      "referencia_analitica_media_mais_2dp": "45.45",
+      "fonte": "Prometheus"
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "id": "VULN-S2-01",
+      "ativo": "Nginx/FastAPI",
+      "descricao": "O cliente conseguia influenciar o primeiro X-Forwarded-For recebido pelo backend e alterar o IP usado pelo rate limiter.",
+      "evidencia": "G3_VULNERABILIDADES/xff_antes.csv",
+      "severidade": "Média",
+      "metodologia": "Classificação qualitativa interna da Sprint 2",
+      "exposicao": "Entrada HTTP da aplicação via Nginx na porta 8080 do host",
+      "tratamento": "Fazer o Nginx sobrescrever X-Forwarded-For da API com $remote_addr.",
+      "situacao": "Corrigido e retestado"
+    },
+    {
+      "id": "ACH-S2-02",
+      "ativo": "Grafana",
+      "descricao": "Viewer anônimo habilitado para suportar o embed do dashboard no laboratório.",
+      "evidencia": "G3_VULNERABILIDADES/grafana_config_seguranca.txt",
+      "severidade": "Média",
+      "metodologia": "Classificação qualitativa interna da Sprint 2",
+      "exposicao": "Grafana direto em localhost:3000 e incorporado via /grafana/ no Nginx do laboratório",
+      "tratamento": "Substituir acesso anônimo por autenticação controlada antes de publicação externa.",
+      "situacao": "Aberto / flexibilização de laboratório"
+    }
+  ],
+  "risks": [
+    {
+      "id": "1",
+      "nome": "Degradação de desempenho e indisponibilidade da API SNOWTECH",
+      "ativo_processo": "SNOWTECH API / processamento de requisições",
+      "ameaca": "Sobrecarga e degradação de desempenho",
+      "vulnerabilidade": "Sensibilidade a picos de carga e restrição de recursos demonstrada em cenário controlado",
+      "causa": "Aumento de carga combinado com limitação de recursos",
+      "evento": "SnowtechHighLatency / P95 acima de 500 ms",
+      "impacto": "4",
+      "probabilidade": "3",
+      "score": "12",
+      "nivel": "Alto",
+      "responsavel": "P3",
+      "tratamento": "Reduzir / Mitigar",
+      "prazo": "2026-10-30",
+      "probabilidade_residual": "2",
+      "impacto_residual": "3",
+      "score_residual": "6",
+      "status": "em tratamento",
+      "evidencia": "G4_INCIDENTE/alertmanager/SnowtechHighLatency.json; G4_INCIDENTE/incidente.csv; G2_ANOMALIAS/anomalias.csv"
+    }
+  ],
+  "incident": {
+    "id": "2",
+    "nome": "Latencia elevada - Sprint 2",
+    "ocorrencia": "2026-10-02T23:09:00",
+    "deteccao": "2026-10-02T23:10:35",
+    "mttd_s": "137.39",
+    "mttr_s": "495.61",
+    "status_final": "closed"
+  },
+  "indicators": [
+    {
+      "tipo": "KPI",
+      "nome": "Disponibilidade",
+      "valor_atual": "100.0%",
+      "meta_limiar": ">= 99%",
+      "tendencia": "Estável",
+      "acao": "Monitorar",
+      "fonte": "Prometheus"
+    },
+    {
+      "tipo": "KPI",
+      "nome": "Latência P95",
+      "valor_atual": "95.0 ms",
+      "meta_limiar": "<= 500 ms",
+      "tendencia": "Piora",
+      "acao": "Monitorar",
+      "fonte": "Prometheus"
+    },
+    {
+      "tipo": "KPI",
+      "nome": "Sucesso de pagamentos",
+      "valor_atual": "N/A",
+      "meta_limiar": ">= 98%",
+      "tendencia": "N/A — sem série comparável",
+      "acao": "Monitorar taxa de aprovação",
+      "fonte": "PostgreSQL"
+    },
+    {
+      "tipo": "KPI",
+      "nome": "MTTD",
+      "valor_atual": "137.39 s",
+      "meta_limiar": "<= 60 s",
+      "tendencia": "N/A — um incidente controlado completo na Sprint 2",
+      "acao": "Revisar detecção se ultrapassar a meta",
+      "fonte": "G4 / Alertmanager"
+    },
+    {
+      "tipo": "KPI",
+      "nome": "MTTR",
+      "valor_atual": "495.61 s",
+      "meta_limiar": "<= 300 s",
+      "tendencia": "N/A — um incidente controlado completo na Sprint 2",
+      "acao": "Revisar recuperação se ultrapassar a meta",
+      "fonte": "G4 / PostgreSQL"
+    },
+    {
+      "tipo": "KPI",
+      "nome": "Containers ativos",
+      "valor_atual": "10.0",
+      "meta_limiar": "10 persistentes esperados",
+      "tendencia": "Estável",
+      "acao": "Investigar se quantidade for inferior ao esperado",
+      "fonte": "cAdvisor / Prometheus"
+    },
+    {
+      "tipo": "KRI",
+      "nome": "Falhas de autenticação / 5 min",
+      "valor_atual": "0",
+      "meta_limiar": "< 5",
+      "tendencia": "Estável",
+      "acao": "Investigar origem se >= 5",
+      "fonte": "PostgreSQL"
+    },
+    {
+      "tipo": "KRI",
+      "nome": "Acessos não autorizados / 5 min",
+      "valor_atual": "0",
+      "meta_limiar": "0",
+      "tendencia": "Estável",
+      "acao": "Correlacionar usuário/IP se > 0",
+      "fonte": "PostgreSQL"
+    },
+    {
+      "tipo": "KRI",
+      "nome": "Rate limiting / 5 min",
+      "valor_atual": "0",
+      "meta_limiar": "0 em operação normal",
+      "tendencia": "Estável",
+      "acao": "Revisar tentativas e origem se > 0",
+      "fonte": "PostgreSQL"
+    },
+    {
+      "tipo": "KRI",
+      "nome": "HTTP 5xx / 10 min",
+      "valor_atual": "0.0",
+      "meta_limiar": "< 3",
+      "tendencia": "Estável",
+      "acao": "Investigar aplicação/dependências se >= 3",
+      "fonte": "Prometheus"
+    },
+    {
+      "tipo": "KRI",
+      "nome": "Incidentes críticos abertos",
+      "valor_atual": "0",
+      "meta_limiar": "0",
+      "tendencia": "N/A — estado atual",
+      "acao": "Priorizar imediatamente se > 0",
+      "fonte": "PostgreSQL"
+    }
+  ],
+  "summary": {
+    "vulnerabilities_by_severity": {
+      "Média": 2
+    },
+    "most_exposed_asset": "Grafana",
+    "open_incidents": 2,
+    "closed_incidents": 0,
+    "high_critical_risks": 1,
+    "risks_with_treatment_pct": 100.0
+  }
+}

@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+psycopg[binary]
+pwdlib[argon2]
+PyJWT
+email-validator
+prometheus-client
+reportlab>=4.2,<5

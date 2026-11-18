@@ -1,0 +1,28 @@
+name: Validar sintaxe e estrutura
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Criar configuracao FICTICIA apenas para verificar Compose (nao inicia Docker)
+        run: cp .env.example .env
+      - name: Validar YAML e dependencias Compose
+        run: docker compose -f docker-compose.yml config --quiet
+      - name: Conferir sintaxe Bash
+        run: |
+          for f in assistente.sh setup.sh start.sh stop.sh verify.sh scripts/*.sh; do bash -n "$f"; done
+      - name: Conferir sintaxe Python
+        run: |
+          python3 -m py_compile scripts/configurar.py
+          find backend -maxdepth 1 -name '*.py' -print0 | xargs -0 -r python3 -m py_compile
+      - name: Conferir que as credenciais do laboratorio nao foram publicadas
+        run: |
+          if git ls-files | grep -E '(^|/)\.env$|(^|/)id_rsa$|\.pem$|\.key$'; then
+            echo 'Arquivo sensivel indevidamente rastreado' >&2
+            exit 1
+          fi
+          echo 'Nenhum arquivo sensivel comum rastreado'

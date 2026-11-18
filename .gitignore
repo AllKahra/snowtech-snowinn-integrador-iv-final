@@ -1,0 +1,51 @@
+# Segredos locais - NUNCA publicar
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.cookies
+
+# Dados reais, dumps, backups, arquivos temporarios
+backups/
+backup/
+volumes/
+evidencias/privadas/
+evidencias/originais/
+*.sql.gz
+*.dump
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.tmp
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.bak
+*.bak-*
+*.backup
+
+# Dependencias e IDE
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.vscode/
+.idea/
+.DS_Store
+
+# Arquivos particulares de deploy
+docker-compose.override.yml
+
+# Saidas geradas por assistentes e testes
+*.env.local
+.resultados-local/
+*.pid
+*.swp
+*.swo
+*.secret

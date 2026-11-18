@@ -1,0 +1,17 @@
+.git
+.github
+.env
+.env.*
+!.env.example
+backups/
+volumes/
+evidencias/
+historico/
+docs/
+node_modules/
+__pycache__/
+.venv/
+*.log
+*.zip
+*.bak
+*.bak-*

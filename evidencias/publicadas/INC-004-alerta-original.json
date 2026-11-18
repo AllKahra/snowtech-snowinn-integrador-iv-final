@@ -1,0 +1,41 @@
+{
+  "status": "success",
+  "data": {
+    "resultType": "matrix",
+    "result": [
+      {
+        "metric": {
+          "__name__": "ALERTS",
+          "alertname": "SnowtechApiDown",
+          "alertstate": "firing",
+          "category": "availability",
+          "instance": "api:8000",
+          "job": "snowtech-api",
+          "severity": "critical"
+        },
+        "values": [
+          [
+            1794437045.393,
+            "1"
+          ],
+          [
+            1794437060.393,
+            "1"
+          ],
+          [
+            1794437075.393,
+            "1"
+          ],
+          [
+            1794437090.393,
+            "1"
+          ],
+          [
+            1794437105.393,
+            "1"
+          ]
+        ]
+      }
+    ]
+  }
+}
